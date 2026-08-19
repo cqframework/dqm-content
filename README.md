@@ -11,6 +11,14 @@ Note that these are all _draft_ content in various stages of development, and th
 * Active - The content in the repository is considered stable and supporting direct testing. Although fixes will be applied, the content is not under active development and does not change frequently
 * Retired - The content in the repository is no longer being updated and is provided solely for historical and legacy testing support
 
+**Measure Index**
+
+All the measures in these repositories are bundled as testing packages, accessible via the:
+
+[Measure Content Index](https://docs.google.com/spreadsheets/d/1DocNOIX3ZYWCzOxSHw00sl21WHWx5SeazrlSCUcjqqs/edit?gid=59864017#gid=59864017)
+
+**Repository Index**
+
 |Repository|Description|Status|Build Site|
 |----|----|----|----|
 |[dqm-content-cms-2026](https://github.com/cqframework/dqm-content-cms-2026)|This repository contains example dQM content built using the USQualityCore 0.5.0, US Core 6.1.0-derived, and CarinBB 2.1.1 models. The examples have been developed purely for testing purposes to demonstrate the use of US Quality Core, as well as advanced dQM measure specification capabilities. Measure content in this repository was developed manually using the VSCode CQL Authoring plugin.|Draft|[CI Build](http://build.fhir.org/ig/cqframework/dqm-content-cms-2026)|
