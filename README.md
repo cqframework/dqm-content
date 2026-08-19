@@ -1,5 +1,15 @@
-# ecqm-content
-To support the development of FHIR-based electronic Clinical Quality Measures (eCQMs) and digital Quality Measures (dQMs), the CQFramework organization hosts multiple content repositories. These repositories are all listed below with a short description of the intent and content of each:
+# dqm-content
+To support the development of FHIR-based digital Quality Measures (dQMs), the CQFramework organization hosts multiple content repositories. These repositories are all listed below with a short description of the intent and content of each.
+
+The measures in these repositories are examples and works in progress and should not be considered final specifications or recommendations for clinical guidance. These examples will help guide and direct the process of finding conventions and usage patterns that meet the needs of the various stakeholders in the measure development community.
+
+All of these repositories are set up as FHIR IGs with auto-build so that commits to the repository will trigger a push to the FHIR build site.
+
+Note that these are all _draft_ content in various stages of development, and that the newer repositories have more focus. Each repository has a _status_ that indicates:
+
+* Draft - The content in the repository is under active development and changes frequently
+* Active - The content in the repository is considered stable and supporting direct testing. Although fixes will be applied, the content is not under active development and does not change frequently
+* Retired - The content in the repository is no longer being updated and is provided solely for historical and legacy testing support
 
 |Repository|Description|Status|Build Site|
 |----|----|----|----|
@@ -21,30 +31,31 @@ To support the development of FHIR-based electronic Clinical Quality Measures (e
 |[ecqm-content-r4](https://github.com/cqframework/ecqm-content-r4)|This repository contains 2020AU measure content for FHIR R4.|Retired|[CI Build](http://build.fhir.org/ig/cqframework/ecqm-content-r4)|
 |[draft-measures](https://github.com/cqframework/draft-measures)|This is the first draft measures repository and contains 2019AU and some 2020AU measure content for FHIR DSTU2, STU3, and R4.|Retired|[CI Build](http://build.fhir.org/ig/cqframework/draft-measures)|
 
-The measures in these repositories are examples and works in progress and should not be considered final specifications or recommendations for clinical guidance. These examples will help guide and direct the process of finding conventions and usage patterns that meet the needs of the various stakeholders in the measure development community.
-
-All of these repositories are set up as FHIR IGs with auto-build so that commits to the repository will trigger a push to the FHIR build site.
-
-Note that these are all _draft_ content in various stages of development, and that the newer repositories have more focus. Each repository has a _status_ that indicates:
-
-* Draft - The content in the repository is under active development and changes frequently
-* Active - The content in the repository is considered stable and supporting direct testing. Although fixes will be applied, the content is not under active development and does not change frequently
-* Retired - The content in the repository is no longer being updated and it provided solely for historical and legacy testing support
-
 ## Shared Libraries
 To facilitate reuse of definitions by multiple measures, each repository contains shared libraries, as detailed below:
 
 ### FHIRHelpers
-The FHIRHelpers library was initially defined as part of the CQL-to-ELM translator, and is still distributed there, to provide implicit conversions from the FHIR data types to CQL defined types (i.e. FHIR.string to System.String). The current version of the FHIRHelpers library is published as part of the [CQFramework Common IG](http://fhir.org/guides/cqf/common). However, current tooling does not yet have the ability to automatically download the library from this published location, so the FHIRHelpers library is copied to each individual repository with a unique version. Note that this version is also sometimes determined by the version assigned by the MAT. Documentation for the functions in FHIRHelpers is available in the [FHIRHelpers library page](https://build.fhir.org/ig/cqframework/cqf/Library-FHIRHelpers.html) of the CQF Common IG.
+The FHIRHelpers library was initially defined as part of the CQL-to-ELM translator, and a convenience copy is still distributed there, to provide implicit conversions from the FHIR data types to CQL defined types (i.e. FHIR.string to System.String). The current version of the FHIRHelpers library is published as part of the [Using CQL With FHIR](http://hl7.org/fhir/uv/cql) implementation guide. However, to support environments that do not yet have the ability to automatically download the library from this published location, the FHIRHelpers library is copied to each individual repository with a unique version. Note that this version is also sometimes determined by the version assigned by the MADiE environment when the repository contains MADiE exported measures. Documentation for the functions in FHIRHelpers is available in the [Patterns](https://hl7.org/fhir/uv/cql/3.0.0-202609-ballot/en/patterns.html#primitives) page of the Using CQL With FHIR IG.
 
 ### FHIRCommon
-The FHIRCommon library contains declarations that are common to all use of CQL with FHIR, including decision support rules, quality measures, and case reporting. Documentation for the FHIRCommon library is available in the [FHIRCommon library page](https://build.fhir.org/ig/cqframework/cqf/Library-FHIRCommon.html) of the CQF Common IG. Note that this library should NOT be used when using QICore authoring, use QICoreCommon instead.
+The FHIRCommon library contains declarations that are common to all use of CQL with FHIR, including decision support rules, quality measures, and case reporting. Documentation for the FHIRCommon library is available in the [FHIRCommon library page](https://hl7.org/fhir/uv/cql/3.0.0-202609-ballot/en/Library-FHIRCommon.html) of the Using CQL With FHIR IG.
+
+### USCoreCommon
+The USCoreCommon library contains declarations for using CQL with US Core. Documentation is available in the [CQL US Common Patterns](https://build.fhir.org/ig/HL7/us-cql-ig/en/patterns.html) page.
+
+### USCoreElements
+The USCoreElements library contains data access element declarations for US Core use cases. Documentation is available in the [CQL US Common Patterns](https://build.fhir.org/ig/HL7/us-cql-ig/en/patterns.html) page.
+
+### USQualityCoreCommon
+The USQualityCoreCommon library contains declarations for using CQL with US Quality Core. Documentation is available in the [USQualityCoreCommon library page](https://fhir.org/guides/onc/us-quality-core/en/Library-USQualityCoreCommon.html).
+
+### CQMCommon (previously MATGlobalCommonFunctions)
+The CQMCommon library contains declarations that are commonly used in eCQMs and shared across the logic of multiple measures, such as the `Encounter Inpatient` value set, and the `Inpatient Encounter` population criteria definition. This library also contains functions for calculating hospitalization duration as well as hospital arrival and departure times. Note that this library is managed in the MADiE environment, so the content in these repositories is a convenience copy.
+
+### Legacy Shared Libraries
 
 ### QICoreCommon
 The QICoreCommon library contains declarations that are common to all use of CQL with QICore.
-
-### CQMCommon (previously MATGlobalCommonFunctions)
-The CQMCommon library contains declarations that are commonly used in eCQMs and shared across the logic of multiple measures, such as the `Encounter Inpatient` value set, and the `Inpatient Encounter` population criteria definition. This library also contains functions for calculating hospitalization duration as well as hospital arrival and departure times.
 
 ## Repository Structure
 Each repository is setup like any HL7 FHIR IG project including the CQL files and test data which means the file structure will be as follows:
